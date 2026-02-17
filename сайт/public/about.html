@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Усадьба Кузьминки — Главная</title>
+  <style>
+    /* Базовые стили */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      line-height: 1.6;
+      color: #333;
+      padding-top: 80px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Навигация */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      transition: all 0.3s ease;
+      background: rgba(0, 0, 0, 0.9);
+    }
+
+    .navbar.scrolled {
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar.scrolled .logo,
+    .navbar.scrolled a {
+      color: #000;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .logo span {
+      color: #8B4513;
+    }
+
+    .navbar.scrolled .logo span {
+      color: #8B4513;
+    }
+
+    .navbar nav {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .navbar a {
+      text-decoration: none;
+      color: #fff;
+      transition: color 0.3s ease;
+      font-weight: 500;
+    }
+
+    .navbar a:hover {
+      color: #8B4513;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                  url('https://trave-l.ru/img/moscow/usadby-moskvy/usadba-kuzminki/usadba-kuzminki.jpg') center center/cover no-repeat;
+      overflow: hidden;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero p {
+      font-size: 1.5rem;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 30px;
+      background: #8B4513;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 5px;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #A0522D;
+      transform: translateY(-2px);
+    }
+
+    /* Statistics Section */
+    .stats-section {
+      background: linear-gradient(rgba(139, 69, 19, 0.9), rgba(139, 69, 19, 0.9));
+      color: white;
+      padding: 4rem 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .stat-item {
+      padding: 1.5rem;
+    }
+
+    .stat-number {
+      font-size: 3rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    /* Section Titles */
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+      text-align: center;
+      position: relative;
+      padding-bottom: 0.5rem;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 3px;
+      background: #8B4513;
+    }
+
+    /* Before/After Slider */
+    .before-after-section {
+      padding: 4rem 0;
+      background: #f8f9fa;
+    }
+
+    .before-after-slider {
+      position: relative;
+      max-width: 800px;
+      height: 400px;
+      margin: 0 auto;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .before-image,
+    .after-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .before-image img,
+    .after-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .after-image {
+      width: 50%;
+      overflow: hidden;
+    }
+
+    .slider-handle {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: #8B4513;
+      cursor: ew-resize;
+      transform: translateX(-50%);
+    }
+
+    .slider-handle::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 40px;
+      height: 40px;
+      background: #8B4513;
+      border-radius: 50%;
+      border: 3px solid white;
+    }
+
+    /* Cards Grid */
+    .grid.cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .card {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      text-align: center;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h3 {
+      margin-bottom: 1rem;
+      color: #8B4513;
+      font-size: 1.5rem;
+    }
+
+    /* Gallery Section */
+    .gallery-section {
+      padding: 4rem 0;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      height: 250px;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+
+    /* Events Section */
+    .events-section {
+      padding: 4rem 0;
+      background: #f8f9fa;
+    }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .event-card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .event-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .event-image {
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .event-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .event-content {
+      padding: 1.5rem;
+    }
+
+    .event-date {
+      color: #8B4513;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+      font-weight: bold;
+    }
+
+    .event-card h3 {
+      margin-bottom: 1rem;
+      color: #333;
+    }
+
+    /* Testimonials Section */
+    .testimonials-section {
+      padding: 4rem 0;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .testimonial-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      position: relative;
+    }
+
+    .testimonial-card::before {
+      content: '"';
+      font-size: 4rem;
+      position: absolute;
+      top: 10px;
+      left: 20px;
+      opacity: 0.1;
+      color: #8B4513;
+    }
+
+    .testimonial-text {
+      font-style: italic;
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .testimonial-author {
+      font-weight: bold;
+      color: #8B4513;
+    }
+
+    /* Contact Preview */
+    .contact-preview {
+      padding: 4rem 0;
+      background: #f8f9fa;
+    }
+
+    .contact-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .contact-item {
+      text-align: center;
+      padding: 2rem;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .contact-item h3 {
+      margin-bottom: 1rem;
+      color: #333;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: #333;
+      color: #fff;
+    }
+
+    /* Адаптивность */
+    @media (max-width: 768px) {
+      body {
+        padding-top: 120px;
+      }
+
+      .hero {
+        height: 60vh;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .navbar {
+        flex-direction: column;
+        padding: 1rem;
+      }
+
+      .navbar nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+
+      .stats-grid,
+      .grid.cards,
+      .gallery-grid,
+      .events-grid,
+      .testimonials-grid,
+      .contact-info {
+        grid-template-columns: 1fr;
+      }
+
+      .before-after-slider {
+        height: 300px;
+      }
+
+      .stat-number {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 1.5rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+      }
+
+      .navbar nav {
+        gap: 0.5rem;
+      }
+
+      .navbar a {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <nav class="navbar">
+      <a class="logo" href="index.html">Усадьба <span>Кузьминки</span></a>
+      <nav>
+        <a href="index.html">Главная</a>
+        <a href="about.html">О компании</a>
+        <a href="services.html">Услуги</a>
+        <a href="staff.html">Сотрудники</a>
+        <a href="contact.html">Контакты</a>
+        <a href="login.html">Войти</a>
+      </nav>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>Усадьба Кузьминки</h1>
+      <p>Историческое место. Реставрация, экскурсии, аренда площадок для мероприятий.</p>
+      <a class="btn" href="services.html">Наши услуги</a>
+    </div>
+  </section>
+
+  <!-- Statistics Section -->
+  <section class="stats-section">
+    <div class="container">
+      <h2 class="section-title" style="color: white;">Усадьба в цифрах</h2>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-number">300+</span>
+          <span class="stat-label">Лет истории</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">50+</span>
+          <span class="stat-label">Проведённых мероприятий в год</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">1000+</span>
+          <span class="stat-label">Довольных посетителей ежегодно</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">15</span>
+          <span class="stat-label">Гектаров парковой территории</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Before/After Slider -->
+  <section class="before-after-section visible">
+    <div class="container">
+      <h2 class="section-title">До и после реконструкции</h2>
+      <div class="before-after-slider">
+        <div class="before-image">
+          <img src="https://liveinmsk.ru/up/photos/old/0004/348-100.jpg" alt="До реконструкции">
+        </div>
+        <div class="after-image">
+          <img src="https://storage.yandexcloud.net/moskvichmag/uploads/2022/06/kuzmin1.jpg" alt="После реконструкции">
+        </div>
+        <div class="slider-handle"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="container">
+    <h2 class="section-title">Коротко о нас</h2>
+    <div class="grid cards">
+      <article class="card">
+        <h3>Реставрация</h3>
+        <p>Опытная команда реставраторов вернёт зданиям исторический вид.</p>
+      </article>
+      <article class="card">
+        <h3>Экскурсии</h3>
+        <p>Проводим тематические экскурсии и мастер-классы для гостей.</p>
+      </article>
+      <article class="card">
+        <h3>Аренда</h3>
+        <p>Уютные площадки для свадеб, фотосессий и корпоративов.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="gallery-section">
+    <div class="container">
+      <h2 class="section-title">Галерея усадьбы</h2>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="https://trave-l.ru/img/moscow/usadby-moskvy/usadba-kuzminki/usadba-kuzminki.jpg" alt="Главный дом усадьбы">
+        </div>
+        <div class="gallery-item">
+          <img src="https://kudamoscow.ru/uploads/1eebff54283d5188e0c8657fbaf6b6b2.jpg" alt="Парковая зона">
+        </div>
+        <div class="gallery-item">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5QhdXDv26Zgw4QqSDXuhS4Eict8ajD5a08Q&s" alt="Интерьеры">
+        </div>
+        <div class="gallery-item">
+          <img src="https://park-kuzminki.ru/upload/resize_cache/iblock/49a/imts4penvtq835bp6w9kfkmwa47gqdiq/680_864_2/Izobrazhenie-WhatsApp-2025_10_31-v-16.04.59_6b594acb.jpg" alt="Мероприятия">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Events Section -->
+  <section class="events-section">
+    <div class="container">
+      <h2 class="section-title">Ближайшие мероприятия</h2>
+      <div class="events-grid">
+        <div class="event-card">
+          <div class="event-image">
+            <img src="https://kuskovo.ru/images/noch_v_muzee.jpg" alt="Ночная экскурсия">
+          </div>
+          <div class="event-content">
+            <div class="event-date">20 января 2025, 19:00</div>
+            <h3>Ночная экскурсия "Тайны усадьбы"</h3>
+            <p>Увлекательное путешествие по освещённым аллеям парка с рассказами о приведениях и легендах усадьбы.</p>
+          </div>
+        </div>
+        <div class="event-card">
+          <div class="event-image">
+            <img src="https://dobro-suzdal.ru/dl_images/pages/afisha-master-klassov-pageID58-img301.jpeg" alt="Мастер-класс">
+          </div>
+          <div class="event-content">
+            <div class="event-date">27 января 2025, 15:00</div>
+            <h3>Мастер-класс по историческим танцам</h3>
+            <p>Научитесь танцевать полонез, мазурку и вальс так, как это делали в XIX веке.</p>
+          </div>
+        </div>
+        <div class="event-card">
+          <div class="event-image">
+            <img src="https://um.mos.ru/_next/image/?url=https%3A%2F%2Fum.mos.ru%2Fcontent%2Fiblock%2F164%2F2%20(1).jpg&w=1920&q=75" alt="Выставка">
+          </div>
+          <div class="event-content">
+            <div class="event-date">3 февраля 2025, 10:00-18:00</div>
+            <h3>Выставка "Русский костюм XVIII века"</h3>
+            <p>Уникальная коллекция исторических костюмов из фондов музея-заповедника.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials-section">
+    <div class="container">
+      <h2 class="section-title">Отзывы посетителей</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <p class="testimonial-text">Прекрасное место для проведения свадьбы! Историческая атмосфера, прекрасный сервис и удивительной красоты парк.</p>
+          <div class="testimonial-author">— Анна и Дмитрий</div>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-text">Экскурсия была просто восхитительной! Гид знает literally всё об истории усадьбы. Обязательно вернёмся с детьми.</p>
+          <div class="testimonial-author">— Семья Орловых</div>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-text">Проводили корпоратив в беседке у пруда. Невероятная атмосфера, отличная организация. Все сотрудники в восторге!</p>
+          <div class="testimonial-author">— ООО "ТехноПром"</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Preview -->
+  <section class="contact-preview">
+    <div class="container">
+      <h2 class="section-title">Как нас найти</h2>
+      <div class="contact-info">
+        <div class="contact-item">
+          <h3>Адрес</h3>
+          <p>г. Москва, ул. Старые Кузьминки, д. 1</p>
+        </div>
+        <div class="contact-item">
+          <h3>Телефон</h3>
+          <p>+7 (495) 123-45-67</p>
+        </div>
+        <div class="contact-item">
+          <h3>Часы работы</h3>
+          <p>Ежедневно с 9:00 до 21:00</p>
+        </div>
+      </div>
+      <div style="text-align: center;">
+        <a class="btn" href="contact.html">Подробные контакты</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">© Усадьба Кузьминки — 2025</div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const navbar = document.querySelector('.navbar');
+      
+      // Фиксация навигации при скролле
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 100) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      });
+
+      // Слайдер "до/после"
+      const slider = document.querySelector('.before-after-slider');
+      const handle = document.querySelector('.slider-handle');
+      const afterImage = document.querySelector('.after-image');
+      let isDragging = false;
+
+      function updateSlider(clientX) {
+        const rect = slider.getBoundingClientRect();
+        let position = ((clientX - rect.left) / rect.width) * 100;
+        position = Math.max(0, Math.min(100, position));
+        
+        afterImage.style.width = position + '%';
+        handle.style.left = position + '%';
+      }
+
+      handle.addEventListener('mousedown', function(e) {
+        isDragging = true;
+        e.preventDefault();
+      });
+
+      document.addEventListener('mousemove', function(e) {
+        if (isDragging) {
+          updateSlider(e.clientX);
+        }
+      });
+
+      document.addEventListener('mouseup', function() {
+        isDragging = false;
+      });
+
+      // Для мобильных устройств
+      handle.addEventListener('touchstart', function(e) {
+        isDragging = true;
+        e.preventDefault();
+      });
+
+      document.addEventListener('touchmove', function(e) {
+        if (isDragging) {
+          updateSlider(e.touches[0].clientX);
+        }
+      });
+
+      document.addEventListener('touchend', function() {
+        isDragging = false;
+      });
+
+      // Анимация появления элементов при скролле
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, observerOptions);
+
+      // Наблюдаем за карточками
+      document.querySelectorAll('.card, .gallery-item, .event-card, .testimonial-card, .stat-item').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(el);
+      });
+    });
+  </script>
+</body>
+</html>

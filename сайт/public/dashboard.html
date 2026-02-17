@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Личный кабинет — Усадьба Кузьминки</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container navbar">
+      <a class="logo" href="index.html">Усадьба <span>Kuzminki</span></a>
+      <nav>
+        <a href="index.html">Главная</a>
+        <a href="api/logout.php">Выйти</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="container">
+    <h2 class="section-title">Личный кабинет</h2>
+
+    <div id="userInfo">Загрузка информации о пользователе...</div>
+
+    <h3>Мои заявки</h3>
+    <div id="requests">Загрузка списка заявок...</div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">© Усадьба Кузьминки — 2025</div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Загрузка информации о пользователе
+    async function loadUser() {
+      try {
+        const res = await fetch('../api/get_user.php');
+        if (res.ok) {
+          const data = await res.json();
+          if (data.user) {
+            document.getElementById('userInfo').innerText =
+              `Привет, ${data.user.name} (${data.user.email})`;
+            // TODO: Загрузка списка заявок с сервера
+            document.getElementById('requests').innerText =
+              'Список заявок будет отображён здесь после интеграции с БД';
+          } else {
+            window.location.href = 'login.html';
+          }
+        } else {
+          window.location.href = 'login.html';
+        }
+      } catch (err) {
+        console.error(err);
+        window.location.href = 'login.html';
+      }
+    }
+
+    loadUser();
+  </script>
+</body>
+</html>
